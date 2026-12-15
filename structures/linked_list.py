@@ -73,17 +73,14 @@ class TaskManager:
                 return f'Completed! Your new task portfolio: \n{self.tasks}'
         return 'something is wrong in your input'
 
-    def update_task_updated(self,something,some_value):  #
+    def update_task_updated(self,id,something,some_value):  #
         task = self.find_by_id(id)
         if task is None:
             return 'Your id is out of range'
         else:
-            if something == 'id':
-                task.id = some_value
-            elif something == 'name':
-                task.name = some_value
-            elif something == 'duration':
-                task.duration = some_value
+            if 
+            setattr(task,something,some_value)
+            return f'updated: {self.tasks}'
             
 
             
@@ -98,6 +95,7 @@ new_task = TaskManager()
 new_task.create_task(1, 'task1', 10, 10, 'pending', 0)
 new_task.create_task(2, 'task2', 20, 20, 'not pending', 0)
 new_task.create_task(3, 'task2', 20, 20, 'pending', 0)
+print(new_task.update_task_updated(1,'id',100))
 print(new_task)
 
 
