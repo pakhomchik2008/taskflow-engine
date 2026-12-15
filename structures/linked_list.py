@@ -75,24 +75,23 @@ class TaskManager:
                 'status':str,
                 'retries':int
             }
-            if allowed[something.lower()] in allowed:
+            if something in allowed:
                 if isinstance(some_value, allowed[something.lower()]):
                     if something.lower() in ['id', 'status']:
                         return 'cannot change id'
                     elif something == 'duration' and some_value<=0:
                         return 'duration must be positive'
-                    elif something.lower() == 'remaining duration' and not 0<=some_value<task.duration:
+                    elif something.lower() == 'remaining_duration' and not 0<=some_value<=task.duration:
                         return 'remaining duration must be within the limits'
                     elif something == 'retries' and some_value<0:
                         return 'retry value must be positive'
+                    elif something == 'status' and not ['pending','approved','done','not done']:
+                        return 'status provided is not as it should be'
                     else:
-                        isinstance(some_value, allowed[something.lower()])
                         setattr(task,something,some_value)
-                        return f'updated: {self.tasks}'
-
-                
-            else:
-                return 'Some parametr is not valid'
+                        return f'updated: {self.tasks}'                
+            if not isinstance(some_value,allowed[something]):
+                return 'Invalid type'
         
         task = self.find_by_id(id)
         if task is None:
