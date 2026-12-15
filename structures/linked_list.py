@@ -6,9 +6,12 @@ class Task:
         self.remaining_duration = remaining_duration
         self.status = status
         self.retries = retries
+
+    def __repr__(self):
+        return (f"Task(id={self.id}, name={self.name!r}, duration={self.duration} "
+                f"remaining={self.remaining_duration}, status={self.status!r}, retries={self.retries})")
+
         
-
-
 class TaskManager:
 
     def __init__(self,):
@@ -71,7 +74,7 @@ class TaskManager:
     def __str__(self):
         result = ''
         for task in self.tasks:
-            result+=str(self.tasks)
+            result+=f'\n{str(task)}'
         return ''.join(result)
 
 
