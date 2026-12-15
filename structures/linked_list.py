@@ -65,16 +65,6 @@ class TaskManager:
             return f'your id {id} is not correct'
         return f"the status of the task requested - '{task.status}'"
 
-    def update_task(self, id, something):
-        question = input('what exactly u want to edit? ').lower().replace(' ', '_')
-        for task in self.tasks:
-            if task.id == id:
-                if question not in task:
-                    return f'no such field: {question}'
-                task[question] = something
-                return f'Completed! Your new task portfolio: \n{self.tasks}'
-        return 'something is wrong in your input'
-
     def update_task_updated(self,id,something,some_value):  #
         task = self.find_by_id(id)
         if task is None:
