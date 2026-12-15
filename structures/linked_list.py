@@ -26,7 +26,7 @@ class TaskManager:
 
     def id_exists(self,id):
         for task in self.tasks:
-            if self.tasks.id == id:
+            if task.id == id:
                 return True
         return False
 
