@@ -74,6 +74,7 @@ class TaskManager:
             elif not something.lower() == 'remaining duration' and 0<some_value<task.duration:
                 return 'remaining duration must be within the limits'
             
+            
             allowed = {
                 'name': str,
                 'duration': int,
