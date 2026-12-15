@@ -51,15 +51,17 @@ class TaskManager:
 
 
     def remove_task(self,id):
-        if not self.find_by_id: 
+        task = self.find_by_id(id)
+        if task is not None: 
             return f'your id {id} is not correct'
         del self.tasks[id]
         return  f'\n\nDictionary with index {id} is deleted. Updated one: \n {self.tasks}'
 
     def display_current_status(self, id):
-        if not self.find_by_id: 
+        task = self.find_by_id(id)
+        if task is not None: 
             return f'your id {id} is not correct'
-        return f"the status of the task requested - '{self.task_storage.tasks[id]['status']}'"
+        return f"the status of the task requested - '{task.status}'"
 
     def update_task(self, id, something):
         question = input('what exactly u want to edit? ').lower().replace(' ', '_')
@@ -79,8 +81,9 @@ class TaskManager:
 
 
 new_task = TaskManager()
-print(new_task.create_task(1, 'task1', 10, 10, 'pending', 0))
+new_task.create_task(1, 'task1', 10, 10, 'pending', 0)
 new_task.create_task(2, 'task2', 20, 20, 'not pending', 0)
 new_task.create_task(3, 'task2', 20, 20, 'pending', 0)
+print(new_task.display_current_status(2))
 print(new_task)
 
