@@ -65,8 +65,10 @@ class TaskManager:
             return f'your id {id} is not correct'
         return f"the status of the task requested - '{task.status}'"
 
-    def update_task_updated(self,id,something,some_value):  
+    def update_task(self,id,something,some_value):  
         def validate(task,something,some_value):
+            if something.lower() == 'id':
+                return 'cannot change id'
             allowed = {
                 'name': str,
                 'duration': int,
@@ -74,15 +76,17 @@ class TaskManager:
                 'status':str,
                 'retries':int
             }
-            if type(some_value) == allowed[something]:
+            if isinstance(some_value, allowed[something.lower()]):
+                setattr(task,something,some_value)
+                return f'updated: {self.tasks}'
+            else:
+                return 'Some parametr is not valid'
         
         task = self.find_by_id(id)
         if task is None:
             return 'Your id is out of range'
         else:
-            if some_value <0 or 
-            setattr(task,something,some_value)
-            return f'updated: {self.tasks}'
+            return validate(task,something,some_value)
             
 
             
@@ -97,7 +101,7 @@ new_task = TaskManager()
 new_task.create_task(21, 'task1', 10, 10, 'pending', 0)
 new_task.create_task(2, 'task2', 20, 20, 'not pending', 0)
 new_task.create_task(3, 'task2', 20, 20, 'pending', 0)
-print(new_task.remove_task(21))
+print(new_task.update_task(21,'name',15))
 print(new_task)
 
 
