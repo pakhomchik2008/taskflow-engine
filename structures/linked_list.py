@@ -73,16 +73,18 @@ class TaskManager:
                 return f'Completed! Your new task portfolio: \n{self.tasks}'
         return 'something is wrong in your input'
 
-    # def update_task_updated(self,something,some_value):  #
-    #     task = self.find_by_id(id)
-    #     if task is None:
-    #         return 'Your id is out of range'
-    #     else:
-    #         if something == 'id':
-    #             task.id = some_value
-    #         elif something == 'name':
-    #             task.name = some_value
-    #         elif something == 'duration'
+    def update_task_updated(self,something,some_value):  #
+        task = self.find_by_id(id)
+        if task is None:
+            return 'Your id is out of range'
+        else:
+            if something == 'id':
+                task.id = some_value
+            elif something == 'name':
+                task.name = some_value
+            elif something == 'duration':
+                task.duration = some_value
+            
 
             
     def __str__(self):
