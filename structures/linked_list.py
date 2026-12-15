@@ -18,12 +18,6 @@ class TaskManager:
 
     def create_task(self, id, name, duration, remaining_duration, status, retries):
         new_task = Task()
-        self.id = id
-        self.name = name
-        self.duration = duration
-        self.remaining_duration = remaining_duration
-        self.status = status
-        self.retries = retries
         if any(task['id'] == id for task in self.tasks):
             return f'task with id {id} already exists'
         else:
