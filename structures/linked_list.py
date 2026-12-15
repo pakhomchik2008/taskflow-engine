@@ -69,9 +69,9 @@ class TaskManager:
         def validate(task,something,some_value):
             if something.lower() in ['id', 'status']:
                 return 'cannot change id'
-            elif something == 'duration' and some_value<0:
+            elif something == 'duration' and some_value<=0:
                 return 'duration must be positive'
-            elif something.lower() == 'remaining duration' and not 0<some_value<task.duration:
+            elif something.lower() == 'remaining duration' and not 0<=some_value<task.duration:
                 return 'remaining duration must be within the limits'
             elif something == 'retries' and some_value<0:
                 return 'retry value must be positive'
