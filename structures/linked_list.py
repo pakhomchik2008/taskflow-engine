@@ -65,7 +65,17 @@ class TaskManager:
             return f'your id {id} is not correct'
         return f"the status of the task requested - '{task.status}'"
 
-    def update_task_updated(self,id,something,some_value):  #
+    def update_task_updated(self,id,something,some_value):  
+        def validate(self,task,something,some_value):
+            allowed = {
+                'name': str,
+                'duration': int,
+                'remaining duration': int,
+                'status':str,
+                'retries':int
+            }
+
+            if 
         task = self.find_by_id(id)
         if task is None:
             return 'Your id is out of range'
