@@ -89,6 +89,8 @@ class TaskManager:
                         return 'status provided is not as it should be'
                     elif not isinstance(some_value,allowed[something]):
                         return 'Invalid type'
+                    elif something == 'duration' and some_value<task.remaining_duration:
+                        return 'incorrect duration'
                     else:
                         setattr(task,something,some_value)
                         return f'updated: {self.tasks}'                
