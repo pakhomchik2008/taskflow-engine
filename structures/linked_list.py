@@ -74,7 +74,7 @@ class TaskManager:
                 'status':str,
                 'retries':int
             }
-            if allowed[something] = 
+            if some_value == 
         task = self.find_by_id(id)
         if task is None:
             return 'Your id is out of range'
