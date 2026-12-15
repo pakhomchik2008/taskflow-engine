@@ -17,16 +17,16 @@ class TaskManager:
 
     def create_task( self,id, name, duration, remaining_duration, status, retries):
         task = Task(id, name, duration, remaining_duration, status, retries)
-        if any(task.id == id for task in self.tasks):
+        if any(task['id'] == id for task in self.tasks):
             return f'task with id {id} already exists'
         else:
             self.tasks.append({'id': task.id, 'name': task.name, 'duration': task.duration, 'remaining_duration': task.remaining_duration, 'status': task.status, 'retries': task.retries})
-            return f'task is created and stored: \n {list(task)}'
+            return f'task is created and stored: \n {list(self.tasks)}'
 
 
     def id_exists(self,id):
         for task in self.tasks:
-            if task.id == id:
+            if task['id'] == id:
                 return True
         return False
 
@@ -51,7 +51,7 @@ class TaskManager:
         if not self.find_by_id: 
             return f'your id {id} is not correct'
         del self.tasks[id]
-        return  f'\n\nDictionary with index {id} is deleted. Updated one: \n {self.task_storage.tasks}'
+        return  f'\n\nDictionary with index {id} is deleted. Updated one: \n {self.tasks}'
 
     def display_current_status(self, id):
         if not self.find_by_id: 
@@ -60,7 +60,6 @@ class TaskManager:
 
     def update_task(self, id, something):
         question = input('what exactly u want to edit? ').lower().replace(' ', '_')
-
         for task in self.tasks:
             if task['id'] == id:
                 if question not in task:
@@ -88,5 +87,5 @@ new_task = TaskManager()
 new_task.create_task(1, 'task1', 10, 10, 'pending', 0)
 new_task.create_task(2, 'task2', 20, 20, 'not pending', 0)
 new_task.create_task(3, 'task2', 20, 20, 'pending', 0)
-print(new_task.id_exists(1))
 
+print(new_task.update_task(1,100))
