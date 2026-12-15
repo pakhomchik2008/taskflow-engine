@@ -48,8 +48,8 @@ class TaskManager:
 
 
     def remove_task(self,id):
-        if id>len(self.tasks):
-            return 'id is more than the length of the task storage'
+        if not self.find_by_id: 
+            return f'your id {id} is not correct'
         del self.tasks[id]
         return  f'\n\nDictionary with index {id} is deleted. Updated one: \n {self.task_storage.tasks}'
 
