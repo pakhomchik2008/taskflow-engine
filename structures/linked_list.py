@@ -1,18 +1,17 @@
 class Task:
-    def __init__(self):
-        self.id = None
-        self.name = None
-        self.duration = None
-        self.remaining_duration = None
-        self.status = None
-        self.retries = None
+    def __init__(self,id, name, duration, remaining_duration, status, retries):
+        self.id = id
+        self.name = name
+        self.duration = duration
+        self.remaining_duration = remaining_duration
+        self.status = status
+        self.retries = retries
         
 
 
 class TaskManager:
 
-    def __init__(self):
-        
+    def __init__(self,):
         self.tasks = [] #add a task storage to store the tasks in a list (it will be used to store the tasks in a list)
         # taken from the Task class and store it in the task_storage variable)
 
