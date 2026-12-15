@@ -66,6 +66,7 @@ class TaskManager:
         return f"the status of the task requested - '{task.status}'"
 
     def update_task(self,id,something,some_value):  
+        something = something.lower().strip().replace(' ', '_')
         def validate(task,something,some_value):
             allowed = {
                 'name': str,
@@ -74,18 +75,22 @@ class TaskManager:
                 'status':str,
                 'retries':int
             }
-            if allowed[something.lower()] in allowed.keys():
-                if something.lower() in ['id', 'status']:
-                    return 'cannot change id'
-                elif something == 'duration' and some_value<=0:
-                    return 'duration must be positive'
-                elif something.lower() == 'remaining duration' and not 0<=some_value<task.duration:
-                    return 'remaining duration must be within the limits'
-                elif something == 'retries' and some_value<0:
-                    return 'retry value must be positive'
-                elif isinstance(some_value, allowed[something.lower()]):
-                    setattr(task,something,some_value)
-                    return f'updated: {self.tasks}'
+            if allowed[something.lower()] in allowed:
+                if isinstance(some_value, allowed[something.lower()]):
+                    if something.lower() in ['id', 'status']:
+                        return 'cannot change id'
+                    elif something == 'duration' and some_value<=0:
+                        return 'duration must be positive'
+                    elif something.lower() == 'remaining duration' and not 0<=some_value<task.duration:
+                        return 'remaining duration must be within the limits'
+                    elif something == 'retries' and some_value<0:
+                        return 'retry value must be positive'
+                    else:
+                        isinstance(some_value, allowed[something.lower()])
+                        setattr(task,something,some_value)
+                        return f'updated: {self.tasks}'
+
+                
             else:
                 return 'Some parametr is not valid'
         
