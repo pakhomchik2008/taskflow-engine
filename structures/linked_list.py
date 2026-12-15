@@ -33,7 +33,7 @@ class TaskManager:
     
     def find_by_id(self,id):
         for task in self.tasks:
-            if task.id == id:
+            if task['id'] == id:
                 return task
         return None
 
