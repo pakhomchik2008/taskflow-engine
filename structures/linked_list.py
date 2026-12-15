@@ -67,8 +67,13 @@ class TaskManager:
 
     def update_task(self,id,something,some_value):  
         def validate(task,something,some_value):
-            if something.lower() in ['id', 'duration']:
+            if something.lower() in ['id', 'status']:
                 return 'cannot change id'
+            elif something == 'duration' and some_value<0:
+                return 'duration must be positive'
+            elif not something.lower() == 'remaining duration' and 0<some_value<task.duration:
+                return 'remaining duration must be within the limits'
+            
             allowed = {
                 'name': str,
                 'duration': int,
