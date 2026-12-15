@@ -20,7 +20,7 @@ class TaskManager:
         if any(task.id == id for task in self.tasks):
             return f'task with id {id} already exists'
         else:
-            task.append({'id': task.id, 'name': task.name, 'duration': task.duration, 'remaining_duration': task.remaining_duration, 'status': task.status, 'retries': task.retries})
+            self.tasks.append({'id': task.id, 'name': task.name, 'duration': task.duration, 'remaining_duration': task.remaining_duration, 'status': task.status, 'retries': task.retries})
             return f'task is created and stored: \n {list(task)}'
 
 
@@ -54,8 +54,8 @@ class TaskManager:
         return  f'\n\nDictionary with index {id} is deleted. Updated one: \n {self.task_storage.tasks}'
 
     def display_current_status(self, id):
-        if id>len(self.tasks):
-            return 'id is more than the length of the task storage'
+        if not self.find_by_id: 
+            return f'your id {id} is not correct'
         return f"the status of the task requested - '{self.task_storage.tasks[id]['status']}'"
 
     def update_task(self, id, something):
