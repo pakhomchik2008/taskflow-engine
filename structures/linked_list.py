@@ -54,7 +54,7 @@ class TaskManager:
         task = self.find_by_id(id)
         if task is None: 
             return f'your id {id} is not correct'
-        del self.tasks[id]
+        self.tasks.pop()
         return  f'\n\nDictionary with index {id} is deleted. Updated one: \n {self.tasks}'
 
     def display_current_status(self, id):
