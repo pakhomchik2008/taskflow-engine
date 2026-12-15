@@ -73,7 +73,8 @@ class TaskManager:
                 return 'duration must be positive'
             elif not something.lower() == 'remaining duration' and 0<some_value<task.duration:
                 return 'remaining duration must be within the limits'
-            
+            elif something == 'retries' and some_value<0:
+                return 'retry value must be positive'
             
             allowed = {
                 'name': str,
