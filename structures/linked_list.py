@@ -99,7 +99,7 @@ new_task = TaskManager()
 new_task.create_task(1, 'task1', 10, 10, 'pending', 0)
 new_task.create_task(2, 'task2', 20, 20, 'not pending', 0)
 new_task.create_task(3, 'task2', 20, 20, 'pending', 0)
-print(new_task.update_task_updated(2,'duration','404'))
+print(new_task.update_task_updated(2,'duration',404))
 print(new_task)
 
 
