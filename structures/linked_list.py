@@ -70,6 +70,7 @@ class TaskManager:
         if task is None:
             return 'Your id is out of range'
         else:
+            if some_value <0 or 
             setattr(task,something,some_value)
             return f'updated: {self.tasks}'
             
