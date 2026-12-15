@@ -1,78 +1,80 @@
 class Task:
-    def __init__(self):
-        self.tasks = []
+    def __init__(self,id, name, duration, remaining_duration, status, retries):
+        self.id = id
+        self.name = name
+        self.duration = duration
+        self.remaining_duration = remaining_duration
+        self.status = status
+        self.retries = retries
+        
 
 
 class TaskManager:
 
     def __init__(self):
-        self.task_storage = Task() #add a task storage to store the tasks in a list (it will be used to store the tasks in a list)
+        
+        self.tasks = [] #add a task storage to store the tasks in a list (it will be used to store the tasks in a list)
         # taken from the Task class and store it in the task_storage variable)
 
     def create_task(self, id, name, duration, remaining_duration, status, retries):
-        if any(task['id'] == id for task in self.task_storage.tasks):
+        new_task = Task()
+        if any(task['id'] == id for task in self.tasks):
             return f'task with id {id} already exists'
         else:
-            self.id = id
-            self.name = name
-            self.duration = duration
-            self.remaining_duration = remaining_duration
-            self.status = status
-            self.retries = retries
-            tasks = self.task_storage.tasks
-            tasks.append({'id': self.id, 'name': self.name, 'duration': self.duration, 'remaining_duration': self.remaining_duration, 'status': self.status, 'retries': self.retries})
+            tasks = self.tasks
+            tasks.append({'id': new_task.id, 'name': new_task.name, 'duration': new_task.duration, 'remaining_duration': new_task.remaining_duration, 'status': new_task.status, 'retries': new_task.retries})
             return f'task is created and stored: \n {list(tasks)}'
 
 
     def id_exists(self,id):
-        for task in self.task_storage.tasks:
+        for task in self.tasks:
             if task['id'] == id:
                 return True
         return False
 
     
     def find_by_id(self,id):
-        for task in self.task_storage.tasks:
+        for task in self.tasks:
             if task['id'] == id:
                 return f'found! \n{task}'
         return f'Task by given index {id} not found'
 
     def show(self):
         new = [{}]
-        for item in self.task_storage.tasks:
+        for item in self.tasks:
             print(item)
     
     def show_by_index(self,id):
-        for item in self.task_storage.tasks:
+        for item in self.tasks:
             if item['id'] == id:
                 return item
 
 
     def remove_task(self,id):
-        if id>len(self.task_storage.tasks):
+        if id>len(self.tasks):
             return 'id is more than the length of the task storage'
-        del self.task_storage.tasks[id]
+        del self.tasks[id]
         return  f'\n\nDictionary with index {id} is deleted. Updated one: \n {self.task_storage.tasks}'
 
     def display_current_status(self, id):
-        if id>len(self.task_storage.tasks):
+        if id>len(self.tasks):
             return 'id is more than the length of the task storage'
         return f"the status of the task requested - '{self.task_storage.tasks[id]['status']}'"
 
     def update_task(self, id, something):
         question = input('what exactly u want to edit? ').lower().replace(' ', '_')
 
-        for task in self.task_storage.tasks:
+        for task in self.tasks:
             if task['id'] == id:
                 if question not in task:
                     return f'no such field: {question}'
                 task[question] = something
-                return f'Completed! Your new task portfolio: \n{self.task_storage.tasks}'
+                return f'Completed! Your new task portfolio: \n{self.tasks}'
         return 'something is wrong in your input'
             
     def __str__(self):
         result = ''
-        tasks = self.task_storage.tasks
+        tasks = self.tasks
         if not tasks:
             return 'no tasks'
         for key in tasks[0]:
