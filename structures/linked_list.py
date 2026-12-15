@@ -26,7 +26,7 @@ class TaskManager:
 
     def id_exists(self,id):
         task = self.find_by_id(id)
-        if task.id== id:
+        if task is not None:
             return True
         return False
 
