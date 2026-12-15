@@ -83,6 +83,7 @@ class TaskManager:
                 'status':str,
                 'retries':int
             }
+            if allowed[something.lower()]
             if isinstance(some_value, allowed[something.lower()]):
                 setattr(task,something,some_value)
                 return f'updated: {self.tasks}'
