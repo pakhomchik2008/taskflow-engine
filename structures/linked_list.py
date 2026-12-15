@@ -52,14 +52,14 @@ class TaskManager:
 
     def remove_task(self,id):
         task = self.find_by_id(id)
-        if task is not None: 
+        if task is None: 
             return f'your id {id} is not correct'
         del self.tasks[id]
         return  f'\n\nDictionary with index {id} is deleted. Updated one: \n {self.tasks}'
 
     def display_current_status(self, id):
         task = self.find_by_id(id)
-        if task is not None: 
+        if task is None: 
             return f'your id {id} is not correct'
         return f"the status of the task requested - '{task.status}'"
 
@@ -72,6 +72,13 @@ class TaskManager:
                 task[question] = something
                 return f'Completed! Your new task portfolio: \n{self.tasks}'
         return 'something is wrong in your input'
+
+    def update_task_updated(self,id,something,some_value):
+        task = self.find_by_id(id)
+        if task is None:
+            return 'Your id is out of range'
+        else:
+            tas
             
     def __str__(self):
         result = ''
@@ -84,6 +91,6 @@ new_task = TaskManager()
 new_task.create_task(1, 'task1', 10, 10, 'pending', 0)
 new_task.create_task(2, 'task2', 20, 20, 'not pending', 0)
 new_task.create_task(3, 'task2', 20, 20, 'pending', 0)
-print(new_task.display_current_status(2))
+print(new_task.remove_task(2))
 print(new_task)
 
