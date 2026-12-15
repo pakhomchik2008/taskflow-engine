@@ -17,10 +17,10 @@ class TaskManager:
 
     def create_task( self,id, name, duration, remaining_duration, status, retries):
         task = Task(id, name, duration, remaining_duration, status, retries)
-        if any(task['id'] == id for task in self.tasks):
+        if any(task.id == id for task in self.tasks):
             return f'task with id {id} already exists'
         else:
-            self.tasks.append({'id': task.id, 'name': task.name, 'duration': task.duration, 'remaining_duration': task.remaining_duration, 'status': task.status, 'retries': task.retries})
+            self.tasks.append(task)
             return f'task is created and stored: \n {list(self.tasks)}'
 
 
@@ -33,7 +33,7 @@ class TaskManager:
     
     def find_by_id(self,id):
         for task in self.tasks:
-            if task['id'] == id:
+            if task.id == id:
                 return task
         return None
 
@@ -43,7 +43,7 @@ class TaskManager:
     
     def show_by_index(self,id):
         for item in self.tasks:
-            if item['id'] == id:
+            if item.id == id:
                 return item
 
 
@@ -70,22 +70,14 @@ class TaskManager:
             
     def __str__(self):
         result = ''
-        tasks = self.tasks
-        if not tasks:
-            return 'no tasks'
-        for key in tasks[0]:
-            result += f'{key:<20}'
-        result += '\n' + '-' * 110 + '\n'
-        for task in tasks:
-            for value in task.values():
-                result += f'{str(value):<20}'
-            result += '\n'
-        return result
+        for task in self.tasks:
+            result+=str(self.tasks)
+        return ''.join(result)
 
 
 new_task = TaskManager()
-new_task.create_task(1, 'task1', 10, 10, 'pending', 0)
+print(new_task.create_task(1, 'task1', 10, 10, 'pending', 0))
 new_task.create_task(2, 'task2', 20, 20, 'not pending', 0)
 new_task.create_task(3, 'task2', 20, 20, 'pending', 0)
+print(new_task)
 
-print(new_task.id_exists(1))
