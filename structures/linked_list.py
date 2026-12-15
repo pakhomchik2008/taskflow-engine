@@ -35,7 +35,7 @@ class TaskManager:
         for task in self.tasks:
             if task.id == id:
                 return task
-        return f'Task by given index {id} not found'
+        return None
 
     def show(self):
         for item in self.tasks:
