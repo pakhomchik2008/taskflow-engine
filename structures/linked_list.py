@@ -1,6 +1,6 @@
 class Task:
     def __init__(self):
-        self.id = id
+        self.id = None
         self.name = None
         self.duration = None
         self.remaining_duration = None
@@ -28,7 +28,7 @@ class TaskManager:
             return f'task with id {id} already exists'
         else:
             tasks = self.tasks
-            tasks.append({'id': new_task.id, 'name': new_task.name, 'duration': new_task.duration, 'remaining_duration': new_task.remaining_duration, 'status': new_task.status, 'retries': new_task.retries})
+            tasks.append({'id': self.id, 'name': self.name, 'duration': self.duration, 'remaining_duration': self.remaining_duration, 'status': self.status, 'retries': self.retries})
             return f'task is created and stored: \n {list(tasks)}'
 
 
