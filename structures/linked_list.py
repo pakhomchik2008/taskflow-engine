@@ -66,7 +66,7 @@ class TaskManager:
     def update_task(self, id, something):
         question = input('what exactly u want to edit? ').lower().replace(' ', '_')
         for task in self.tasks:
-            if task['id'] == id:
+            if task.id == id:
                 if question not in task:
                     return f'no such field: {question}'
                 task[question] = something
@@ -78,9 +78,11 @@ class TaskManager:
         if task is None:
             return 'Your id is out of range'
         else:
-            if something = 'id':
+            if something == 'id':
                 task.id = some_value
-            elif something = ''
+            elif something == 'name':
+                task.name = some_value
+            elif something == 'duration'
 
             
     def __str__(self):
