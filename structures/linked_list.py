@@ -34,7 +34,7 @@ class TaskManager:
     def find_by_id(self,id):
         for task in self.tasks:
             if task.id == id:
-                return f'found! \n{task}'
+                return task
         return f'Task by given index {id} not found'
 
     def show(self):
@@ -88,4 +88,4 @@ new_task.create_task(1, 'task1', 10, 10, 'pending', 0)
 new_task.create_task(2, 'task2', 20, 20, 'not pending', 0)
 new_task.create_task(3, 'task2', 20, 20, 'pending', 0)
 
-print(new_task.update_task(1,100))
+print(new_task.id_exists(1))
