@@ -20,9 +20,8 @@ class TaskManager:
         if any(task.id == id for task in self.tasks):
             return f'task with id {id} already exists'
         else:
-            tasks = self.tasks
-            tasks.append({'id': tasks.id, 'name': task.name, 'duration': task.duration, 'remaining_duration': task.remaining_duration, 'status': task.status, 'retries': task.retries})
-            return f'task is created and stored: \n {list(tasks)}'
+            task.append({'id': task.id, 'name': task.name, 'duration': task.duration, 'remaining_duration': task.remaining_duration, 'status': task.status, 'retries': task.retries})
+            return f'task is created and stored: \n {list(task)}'
 
 
     def id_exists(self,id):
