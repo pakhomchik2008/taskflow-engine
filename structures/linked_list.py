@@ -85,13 +85,14 @@ class TaskManager:
                         return 'remaining duration must be within the limits'
                     elif something == 'retries' and some_value<0:
                         return 'retry value must be positive'
-                    elif something == 'status' and not ['pending','approved','done','not done']:
+                    elif something == 'status' and {some_value}not in ['pending','approved','done','not done']:
                         return 'status provided is not as it should be'
+                    elif not isinstance(some_value,allowed[something]):
+                        return 'Invalid type'
                     else:
                         setattr(task,something,some_value)
                         return f'updated: {self.tasks}'                
-            if not isinstance(some_value,allowed[something]):
-                return 'Invalid type'
+            
         
         task = self.find_by_id(id)
         if task is None:
