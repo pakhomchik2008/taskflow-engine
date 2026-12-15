@@ -15,31 +15,30 @@ class TaskManager:
         self.tasks = [] #add a task storage to store the tasks in a list (it will be used to store the tasks in a list)
         # taken from the Task class and store it in the task_storage variable)
 
-    def create_task(self, id, name, duration, remaining_duration, status, retries):
-        new_task = Task()
-        if any(task['id'] == id for task in self.tasks):
+    def create_task( self,id, name, duration, remaining_duration, status, retries):
+        task = Task(id, name, duration, remaining_duration, status, retries)
+        if any(task.id == id for task in self.tasks):
             return f'task with id {id} already exists'
         else:
             tasks = self.tasks
-            tasks.append({'id': self.id, 'name': self.name, 'duration': self.duration, 'remaining_duration': self.remaining_duration, 'status': self.status, 'retries': self.retries})
+            tasks.append({'id': tasks.id, 'name': task.name, 'duration': task.duration, 'remaining_duration': task.remaining_duration, 'status': task.status, 'retries': task.retries})
             return f'task is created and stored: \n {list(tasks)}'
 
 
     def id_exists(self,id):
         for task in self.tasks:
-            if task['id'] == id:
+            if self.tasks.id == id:
                 return True
         return False
 
     
     def find_by_id(self,id):
         for task in self.tasks:
-            if task['id'] == id:
+            if task.id == id:
                 return f'found! \n{task}'
         return f'Task by given index {id} not found'
 
     def show(self):
-        new = [{}]
         for item in self.tasks:
             print(item)
     
@@ -90,5 +89,5 @@ new_task = TaskManager()
 new_task.create_task(1, 'task1', 10, 10, 'pending', 0)
 new_task.create_task(2, 'task2', 20, 20, 'not pending', 0)
 new_task.create_task(3, 'task2', 20, 20, 'pending', 0)
-print(new_task.update_task(1,100))
+print(new_task.id_exists(1))
 
