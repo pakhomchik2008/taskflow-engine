@@ -78,13 +78,8 @@ class TaskManager:
         if task is None:
             return 'Your id is out of range'
         else:
-            if (something.lower() == 'id' or something.lower() == 'duration' or something.lower() == 'retries') and some_value != int:
-                return 'the value u inserted is not due to a format'
-            elif (something.lower() == 'name' or something.lower() == 'status') and some_value != str:
-                return 'the value u inserted is not due to a format'
-            else:
-                setattr(task,something,some_value)
-                return f'updated: {self.tasks}'
+            setattr(task,something,some_value)
+            return f'updated: {self.tasks}'
             
 
             
