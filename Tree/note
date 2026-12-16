@@ -2,3 +2,6 @@ What is a tree?
 A tree is nonlinear data structure with hierarchical relationships 
 between its elements without having any cycle,it is basically reversed from a real life tree
 
+Properties:
+- represent hierarchical data
+- 
